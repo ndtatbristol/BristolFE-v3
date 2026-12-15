@@ -54,7 +54,18 @@ for i = 1:numel(un_el_typ_i)
                 7, 8
                 8, 5
                 ];
-
+        case 'triangular prism'
+            fc_i = [
+                1, 2
+                2, 3
+                3, 1
+                4, 5
+                5, 6
+                6, 4
+                1, 4
+                2, 5
+                3, 6
+                ];
     end
     j = el_typ_i == un_el_typ_i(i);
 

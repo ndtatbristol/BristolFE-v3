@@ -10,7 +10,7 @@ model_to_run = @mod_2d_basic;
 % model_to_run = @mod_3d_basic; 
 % model_to_run = @mod_2d_advanced; 
 % model_to_run = @mod_3d_advanced; %keep els_per_wavelength to 6 if you want this to run in a reasonable time!
-% model_to_run = @mod_2d_oblique; 
+model_to_run = @mod_2d_oblique; 
 
 %Parameters for the model - if empty, default values for all parameters 
 %will be used

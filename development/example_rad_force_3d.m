@@ -1,5 +1,5 @@
 clear 
-close all
+% close all
 % restoredefaultpath
 
 %Frequency domain solver - particle in fluid, calculation of radiation
@@ -17,8 +17,8 @@ params.els_per_wavelength = 10;
 params.scatterer_size = 1e-3; %this is radius!
 params.no_bdry_lyrs = 5;%note different to S-matrix style model
 
-show_geom_only = 0;
-show_field_output = 1;
+show_geom_only = 1;
+show_field_output = 0;
 animate_field_output = 0;
 no_inc_angles = 90;
 input_pressure = 1; %this is pressure of incident plane wave
@@ -84,9 +84,11 @@ if show_geom_only
     mod.el_mat_i(i,:) = [];
     mod.el_typ_i(i,:) = [];
     % mod.el_abs_i(mod.el_abs_i > 0) = 1;
-    for i = 1:numel(un_bl)
-        display_options.node_sets_to_plot(i).nd = find(mod.bdry_lyrs == un_bl(i));
-        display_options.node_sets_to_plot(i).col = [bl_col(rem(i,2) + 1), '.'];
+    i = 1;
+    for j = [1,numel(un_bl)]
+        display_options.node_sets_to_plot(i).nd = find(mod.bdry_lyrs == un_bl(j));
+        display_options.node_sets_to_plot(i).col = [bl_col(rem(j,2) + 1), '.'];
+        i = i + 1;
     end
     % i = i+1;
     % display_options.node_sets_to_plot(i).nd = steps{1}.load.frc_nds;
@@ -110,6 +112,8 @@ end
 [res, mats] = fn_FE_entry_point(mod, matls, el_types, steps, fe_options);
 
 %Compute radiation force at all incident angles
+%Should go into function with inputs mod, mon.dsp_nds, dsps, contour_nds,
+%facet_nds and return force (1 row per load case)
 
 fn_console_output('Radiation force calculation ...');
 t1 = clock;
@@ -167,8 +171,8 @@ fn_console_output(sprintf(' completed in %.2f secs\n', etime(clock, t1)), [], 0)
 figure;
 plot(inc_angles_degs, force);
 xlabel('Incident angle (^o)');
-ylabel('Radiation force (N/m)');
-legend('X', 'Y');
+ylabel('Radiation force (N)');
+legend('X', 'Y', 'Z');
 
 if show_field_output
     if animate_field_output

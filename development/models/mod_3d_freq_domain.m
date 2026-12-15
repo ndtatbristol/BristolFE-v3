@@ -4,7 +4,7 @@ function [mod, matls, el_types, steps, fe_options, params] = mod_3d_freq_domain(
 default_params.freq = 1e6;
 
 default_params.scatterer_size = 1e-3;
-default_params.clearance = 1e-3;
+default_params.clearance = 0.1e-3;
 default_params.abs_bdry_thickness_in_wavelengths = 1;
 
 default_params.els_per_wavelength = 10;
