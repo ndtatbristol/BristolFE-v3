@@ -1,0 +1,15 @@
+BASIC IDEA
+
+Model only a minimal layer of fluid on solid surface; generate incident field (apply 'forces') in the layer analytically using fluid Green's functions from one or more sources in the fluid (these described same as forcing at other nodes in FE model for consistency); record 'displacements' in same layers and convert to equivalent forces; use reciprocity to project back to forcing nodes. Overall, it is the same as the subdomain method except that the main model is now analytical and the subdomain is the whole FE model.
+
+PLANNED WORKFLOW
+
+Define FE model with sufficient fluid to handle the critical layer and an absorbing layer; use existing subdomain code to convert this into a subdomain, where the relevant nodes in the layer are identified and an absorbing layer is added beyond that. At this point (if not already done automatically), elements beyond the necessary mad absorbing layer depth (el_abs_i > 1) can be deleted to reduce model size to minimum. Note that the subdomain boundary only has to pass through the FE model on the fluid side; elsewhere it will probably be outside it anyway.
+
+NOTES
+
+Defining the subdomain boundary and ensuring that initial model has sufficient elements outside for the absorbing layer likely to be the practically tricky bit. Eventually, it would be nice to have a function that does all this automatically by growing a mesh outwards from a defined solid boundary. In the meantime, go with the former and rely on user getting it right! Probably can exploit one of the existing functions to identify a fluid solid boundary (although how to identify a specific one when there may be several distinct ones in a model? Need a function that returns all of them and then a tool to pick the one that is closest to a specified point).
+
+There must be line of sight from every source node to every point in the layer for the Green's function for the incident field to be accurate. That is a hard constraint, that may prevent layer exactly following surface. An additional issue (a soft constraint for user to consider) is that - like subdomains - the coupling is one-way, so for example reflections between peaks in an undulating surface will not be modelled if the layer follows the surface exactly - but if the layer was above the undulations this effect would be modelled as it would take place entirely in the FE domain. 
+
+Will need to use impulse excitation and convolve with desired signal afterwards due to avoid double filtering effect in the reciprocity bit. As in subdomains, animation runs will have to be special band-limited ones [*maybe should revisit why this is actually necessary and can't just do deconvolution at the end].
